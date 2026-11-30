@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seohyeon's Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 35px;
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        header {
+            padding: 55px 0 25px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            color: #234b60;
+            margin: 5px 0;
+        }
+
+        header p {
+            margin: 5px 0;
+            color: #667780;
+        }
+
+        .portfolio-label {
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #397b91;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 15px 0;
+            border-bottom: 3px solid #397b91;
+        }
+
+        nav a {
+            color: #397b91;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #234b60;
+            text-decoration: underline;
+        }
+
+        section {
+            padding: 25px 0;
+            border-bottom: 1px solid #dce5e8;
+        }
+
+        h2 {
+            color: #234b60;
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            padding: 5px 13px;
+            background-color: #edf5f7;
+            color: #397b91;
+            border: 1px solid #d3e5ea;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        #learning li {
+            margin-bottom: 5px;
+        }
+
+        #learning li::marker {
+            color: #397b91;
+        }
+
+        .project-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .project-controls input[type="text"],
+        .project-controls select,
+        .project-controls button {
+            padding: 9px 12px;
+            border: 1px solid #bdcdd3;
+            border-radius: 3px;
+            background-color: white;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .project-controls input[type="text"] {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .project-controls input[type="text"]:focus,
+        .project-controls select:focus {
+            outline: 2px solid #397b91;
+            outline-offset: 1px;
+        }
+
+        .project-controls button {
+            cursor: pointer;
+            background-color: #397b91;
+            border-color: #397b91;
+            color: white;
+        }
+
+        .project-controls button:hover {
+            background-color: #234b60;
+        }
+
+        #result-count {
+            color: #667780;
+            font-size: 13px;
+        }
+
+        .project {
+            padding: 18px 20px;
+            margin: 20px 0;
+            border-left: 3px solid #397b91;
+            border-bottom: 1px solid #dce5e8;
+        }
+
+        .project h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #234b60;
+            font-size: 18px;
+        }
+
+        .project p {
+            margin: 10px 0;
+        }
+
+        .project-tags {
+            color: #397b91;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .project-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .project-status {
+            padding: 3px 8px;
+            font-size: 13px;
+            font-weight: bold;
+            border-left: 3px solid;
+        }
+
+        .planned {
+            color: #777;
+            border-color: #aaa;
+        }
+
+        .in-progress {
+            color: #946200;
+            border-color: #c99a35;
+        }
+
+        .completed {
+            color: #386641;
+            border-color: #386641;
+        }
+
+        .status-button,
+        .favorite-button {
+            padding: 6px 10px;
+            border: 1px solid #bdcdd3;
+            border-radius: 3px;
+            background-color: white;
+            color: #234b60;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .status-button:hover,
+        .favorite-button:hover {
+            background-color: #edf5f7;
+            border-color: #397b91;
+        }
+
+        .favorite-button.active {
+            color: #946200;
+            border-color: #c99a35;
+            background-color: #fffaf0;
+        }
+
+        .favorite-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .favorite-control input {
+            width: 15px;
+            height: 15px;
+            accent-color: #397b91;
+            cursor: pointer;
+        }
+
+        #contact a {
+            color: #397b91;
+        }
+
+        #contact a:hover {
+            color: #234b60;
+        }
+
+        footer {
+            padding: 20px 0;
+            color: #667780;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0 20px;
+            }
+
+            header {
+                padding-top: 35px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .project-controls input[type="text"] {
+                width: 100%;
+                flex: auto;
+            }
+
+            .project {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p class="portfolio-label">PERSONAL PORTFOLIO</p>
+        <h1>Seohyeon Kim</h1>
+        <p>Computer Science Student · HUFS</p>
+        <p>Welcome to My Personal Portfolio</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#learning">Learning</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="about">
+        <h2>About Me</h2>
+
+        <p>
+            안녕하세요! 한국외국어대학교에서 컴퓨터공학을
+            전공하고 있는 김서현입니다.
+        </p>
+
+        <p>
+            프로그래밍과 소프트웨어 개발에 관심이 있으며,
+            다양한 기술을 배우고 프로젝트를 진행하면서
+            개발 역량을 키워가고 있습니다.
+        </p>
+
+        <p>
+            앞으로도 꾸준한 학습과 경험을 통해
+            문제 해결 능력을 갖춘 개발자로 성장하고 싶습니다.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2>Tech Stack</h2>
+
+        <div class="skills">
+            <span class="skill">Python</span>
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">VS Code</span>
+        </div>
+    </section>
+
+    <section id="learning">
+        <h2>Currently Learning</h2>
+
+        <ul>
+            <li>Object-Oriented Programming</li>
+            <li>Data Structures & Algorithms</li>
+            <li>Machine Learning</li>
+            <li>Web Programming</li>
+        </ul>
+
+        <p>
+            객체지향프로그래밍을 통해 클래스와 객체,
+            캡슐화, 상속, 다형성 등의 개념을 학습하고 있습니다.
+        </p>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+
+        <div class="project-controls">
+            <input type="text" id="project-search"
+                   placeholder="Search projects..."
+                   aria-label="Search projects">
+
+            <select id="tag-filter" aria-label="Filter by tag">
+                <option value="All">All</option>
+                <option value="Python">Python</option>
+                <option value="Algorithm">Algorithm</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="OOP">OOP</option>
+            </select>
+
+            <label class="favorite-control">
+                <input type="checkbox" id="favorite-filter">
+                Favorites Only
+            </label>
+
+            <button type="button" id="reset-button">Reset</button>
+        </div>
+
+        <p id="result-count"></p>
+
+        <div id="project-list"></div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+
+        <p>
+            GitHub:
+            <a href="https://github.com/ksh0207"
+               target="_blank" rel="noopener noreferrer">
+                github.com/ksh0207
+            </a>
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 Seohyeon Kim. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
